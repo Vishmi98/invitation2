@@ -1,0 +1,21 @@
+/**
+ * Every template shown on the home page. Each one lives at /templates/<slug>:
+ * its route files in app/templates/<slug>/ and its code in templates/<slug>/.
+ * To add a template, add those two folders, a phone screenshot in public/images/, and one entry here.
+ */
+export type TemplateInfo = {
+  readonly slug: string;
+  readonly name: string;
+  /** Phone-size screenshot (about 390×780) shown on the home page card. */
+  readonly image: string;
+};
+
+export const templates = [
+  { slug: "template_1", name: "Hydrangea Lace", image: "/images/1.png" },
+  { slug: "template_2", name: "Mandala Lotus", image: "/images/2.png" },
+  { slug: "template_3", name: "Midnight Seal", image: "/images/3.png" },
+] as const satisfies readonly TemplateInfo[];
+
+export function templateHref(slug: string): string {
+  return `/templates/${slug}`;
+}

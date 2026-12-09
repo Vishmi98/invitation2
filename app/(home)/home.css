@@ -1,0 +1,13 @@
+/* Home page and 404 page. All styling is done with Tailwind classes in the markup;
+   this file only loads Tailwind and names the two fonts. Each template has its own
+   stylesheet in app/templates/<slug>/globals.css. */
+@import "tailwindcss" source(none);
+
+@source "./";
+@source "../global-not-found.tsx";
+@source "../../templates/index.ts";
+
+@theme inline {
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-script: var(--font-allura), "Allura", cursive;
+}
