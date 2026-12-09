@@ -1,5 +1,5 @@
 /**
- * Fixed geometry for the Midnight Seal artwork. Everything is computed from constants (no
+ * Fixed geometry for the Timeless Romance artwork. Everything is computed from constants (no
  * randomness), so the SVG is identical on the server and in the browser.
  */
 

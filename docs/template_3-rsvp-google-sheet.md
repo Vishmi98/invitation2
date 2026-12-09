@@ -1,4 +1,4 @@
-# Template 3 (Midnight Seal): saving RSVPs to a Google Sheet
+# Template 3 (Timeless Romance): saving RSVPs to a Google Sheet
 
 When a guest submits the RSVP form, the site posts their reply to a Google Apps Script. The script adds one row to your Google Sheet. You don't need a database, and Google doesn't charge for this.
 

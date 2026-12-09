@@ -1,8 +1,12 @@
 import Image from "next/image";
-import Link from "next/link";
 import { templateHref, templates } from "@/templates";
+import { TemplateLink } from "./TemplateLink";
+import { UnlockDialog } from "./UnlockDialog";
 
-/** Home page: a phone-screen preview of each template that opens the live template. */
+/**
+ * Home page: a phone-screen preview of each template. Templates are private, so a card asks for
+ * the security code (UnlockDialog) before opening the live template.
+ */
 export default function HomePage() {
   return (
     <div className="relative min-h-dvh overflow-hidden bg-[#faf6ee] font-serif text-[#3f3a33]">
@@ -29,6 +33,13 @@ export default function HomePage() {
         </div>
 
         <p className="mt-8 text-lg italic text-[#5f5547] sm:text-xl">Tap a design to open it.</p>
+        <p className="mt-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#8a6a2f]">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" className="size-4" aria-hidden="true">
+            <rect x="4.5" y="10.5" width="15" height="10" rx="2" />
+            <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" />
+          </svg>
+          Security code required
+        </p>
       </header>
 
       <main className="relative mx-auto max-w-5xl px-5 pb-24">
@@ -37,7 +48,8 @@ export default function HomePage() {
         <ul className="flex flex-wrap justify-center gap-x-5 gap-y-12 sm:gap-x-10">
           {templates.map((template) => (
             <li key={template.slug} className="w-[calc(50%-0.625rem)] sm:w-[calc((100%-5rem)/3)] sm:max-w-80">
-              <Link
+              <TemplateLink
+                slug={template.slug}
                 href={templateHref(template.slug)}
                 className="group block rounded-4xl text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b08d4c] focus-visible:ring-offset-4 focus-visible:ring-offset-[#faf6ee]"
               >
@@ -61,11 +73,13 @@ export default function HomePage() {
                     &rarr;
                   </span>
                 </span>
-              </Link>
+              </TemplateLink>
             </li>
           ))}
         </ul>
       </main>
+
+      <UnlockDialog />
 
       <footer className="relative border-t border-[#e8dcc3] px-6 py-10 text-center">
         <p className="font-script text-4xl text-[#a68545]">With love</p>

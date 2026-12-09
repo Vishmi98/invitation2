@@ -1,4 +1,4 @@
-/** Wording that belongs to the Midnight Seal template itself. Wedding details are in invitation.ts. */
+/** Wording that belongs to the Timeless Romance template itself. Wedding details are in invitation.ts. */
 export const copy = {
   cover: {
     invited: "You are invited to the wedding of",

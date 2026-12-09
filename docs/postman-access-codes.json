@@ -1,0 +1,63 @@
+{
+  "info": {
+    "name": "Wedding templates: security codes",
+    "description": "Manage the codes that unlock the templates. Set the collection variables first: baseUrl (http://localhost:3000 or your live site) and adminKey (ADMIN_API_KEY from .env). Only a hash of each code is stored; the API never returns the codes.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{adminKey}}", "type": "string" }]
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "adminKey", "value": "" },
+    { "key": "label", "value": "Main" }
+  ],
+  "item": [
+    {
+      "name": "List codes",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/access-codes" }
+    },
+    {
+      "name": "Save a code",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"label\": \"Main\",\n  \"code\": \"type-your-code-here\",\n  \"days\": 30\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{baseUrl}}/api/access-codes",
+        "description": "label: a name for the code. code: at least 6 characters. days: optional; leave it out for a code that never expires."
+      }
+    },
+    {
+      "name": "Switch a code off",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"active\": false\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/api/access-codes?label={{label}}",
+        "description": "Signs out everyone who used this code. Send { \"active\": true } to switch it back on."
+      }
+    },
+    {
+      "name": "Switch a code on",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"active\": true\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/api/access-codes?label={{label}}"
+      }
+    },
+    {
+      "name": "Delete a code",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/access-codes?label={{label}}",
+        "description": "Deletes the code and signs out everyone who used it."
+      }
+    }
+  ]
+}

@@ -1,5 +1,8 @@
 "use server";
 
+import { cookies } from "next/headers";
+import { hasAccess } from "@/lib/access";
+import { SESSION_COOKIE } from "@/lib/access-cookies";
 import { invitation } from "@/templates/template_1/content/invitation";
 import type { RsvpState } from "@/templates/template_1/lib/rsvp";
 
@@ -23,6 +26,11 @@ function clean(value: FormDataEntryValue | null, max: number): string {
  * configured in RSVP_WEBHOOK_URL (see docs/template_1-rsvp-google-sheet.md).
  */
 export async function submitRsvp(_prev: RsvpState, formData: FormData): Promise<RsvpState> {
+  // The proxy already guards this page; check again here in case a request gets past it.
+  if (!(await hasAccess((await cookies()).get(SESSION_COOKIE)?.value, "template_1"))) {
+    return { status: "error", errors: { form: true } };
+  }
+
   // Bots fill the hidden "website" field; pretend success and drop the submission.
   if (clean(formData.get("website"), 200)) return { status: "success", attending: "yes" };
 

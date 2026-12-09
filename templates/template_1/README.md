@@ -1,4 +1,4 @@
-# Template 1: Hydrangea Lace
+# Template 1: Bluebell Lace
 
 URL: `/templates/template_1`
 

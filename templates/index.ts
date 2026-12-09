@@ -11,9 +11,9 @@ export type TemplateInfo = {
 };
 
 export const templates = [
-  { slug: "template_1", name: "Hydrangea Lace", image: "/images/1.png" },
-  { slug: "template_2", name: "Mandala Lotus", image: "/images/2.png" },
-  { slug: "template_3", name: "Midnight Seal", image: "/images/3.png" },
+  { slug: "template_1", name: "Bluebell Lace", image: "/images/1.png" },
+  { slug: "template_2", name: "Golden Heritage", image: "/images/2.png" },
+  { slug: "template_3", name: "Timeless Romance", image: "/images/3.png" },
 ] as const satisfies readonly TemplateInfo[];
 
 export function templateHref(slug: string): string {

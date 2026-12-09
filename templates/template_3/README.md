@@ -1,4 +1,4 @@
-# Template 3: Midnight Seal
+# Template 3: Timeless Romance
 
 URL: `/templates/template_3`
 

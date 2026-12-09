@@ -40,7 +40,7 @@ export function buildIcs(): string {
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Wedding Invitation//Midnight Seal//EN",
+    "PRODID:-//Wedding Invitation//Timeless Romance//EN",
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
     "BEGIN:VEVENT",

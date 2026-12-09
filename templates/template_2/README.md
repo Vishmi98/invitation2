@@ -1,4 +1,4 @@
-# Template 2: Mandala Lotus
+# Template 2: Golden Heritage
 
 URL: `/templates/template_2`
 
