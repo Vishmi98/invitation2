@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Hydrangea Lace: wedding invitation
 
-## Getting Started
+A one-page wedding invitation in dusty blue and cream lace: hydrangea ornaments, falling petals,
+a live countdown, the day's schedule, add-to-calendar, a photo gallery, venue maps and an RSVP form
+that saves replies to a Google Sheet.
 
-First, run the development server:
+Built with Next.js 16 (App Router, Cache Components) and Tailwind CSS 4. The page is prerendered
+as static HTML; only the countdown, gallery, RSVP form and music button run in the browser.
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run build   # production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Make it yours
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| To change | Edit |
+|---|---|
+| Names, parents, date and time, story, schedule, venues, RSVP deadline, contacts | `content/invitation.ts` |
+| Template wording (headings, button labels, messages) | `content/copy.ts` |
+| Photos | Put your files in `public/images/` (JPG or WebP, portrait 3:4 works best), then update `story.photo` and `gallery` in `content/invitation.ts` |
+| Background music | Put an MP3 you have the right to use in `public/audio/` (e.g. `music.mp3`, ideally under 3 MB), then set `audio.music: "/audio/music.mp3"`. While it is `null` the music button is hidden. |
+| Colours and fonts | The `@theme` block at the top of `app/globals.css`; fonts are loaded in `app/layout.tsx` |
+| Hydrangea and lace artwork | `components/ornaments/` (all SVG, drawn from fixed numbers in `geometry.ts`) |
+| Link-preview image | `app/opengraph-image.tsx` (reads names, date and venue from the content file) |
+| RSVP storage | `docs/rsvp-google-sheet.md`, then copy `.env.example` to `.env.local` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Keep `event.start` / `event.end` in ISO format with the time-zone offset
+(`2027-03-20T16:00:00+05:30`); the countdown, calendar links and `.ics` file all use them. The
+first entry in `venues` is the ceremony and is used for the calendar location.
 
-## Learn More
+## Personal links
 
-To learn more about Next.js, take a look at the following resources:
+Add `?to=` to the link you send each guest, and the invitation greets them by name:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+https://your-site.example/?to=Mr%20%26%20Mrs%20Silva
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The name is also saved with their RSVP as **Invited as**, so you know which invitation a reply
+came from.
 
-## Deploy on Vercel
+## Deploy
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Any Next.js host works; on Vercel, import the repository and set the variables from
+`.env.example` (`RSVP_WEBHOOK_URL`, `RSVP_WEBHOOK_SECRET`, `SITE_URL`) under
+Project → Settings → Environment Variables. The page sets `noindex`, so it stays out of search
+engines.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Credits
+
+The template's lace, hydrangea and petal artwork is original SVG in `components/ornaments/`.
+Fonts: [Allura](https://fonts.google.com/specimen/Allura) and
+[Cormorant Garamond](https://fonts.google.com/specimen/Cormorant+Garamond), both under the SIL
+Open Font License (the preview-image copies are in `assets/fonts/`).
