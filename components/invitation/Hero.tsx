@@ -35,23 +35,15 @@ export function Hero() {
       <LaceCard className="w-full max-w-lg" contentClassName="pt-1 text-center">
         {/* Doily monogram sitting on the card's top edge */}
         <div
-          className="relative mx-auto -mt-[5rem] mb-5
-             w-40 h-40 rounded-full bg-white
-             bg-center bg-no-repeat"
+          className="relative mx-auto -mt-[5rem] mb-5 md:w-40 md:h-40 w-36 h-36
+             rounded-full
+             bg-contain bg-center bg-no-repeat"
           style={{
             ...delay(200),
-            backgroundImage: "url('/images/placeholders/init.png')",
-            backgroundSize: "100% 100%",
-            backgroundPosition: "center center",
+            backgroundImage: "url('/images/placeholders/seal.png')",
           }}
         >
-          <span className="absolute inset-0 flex items-center justify-center font-script text-[44px] leading-none text-petal-deep">
-            <span>
-              {couple.bride.charAt(0)}
-              <span className="mx-0.5 text-[30px] text-gold">&amp;</span>
-              {couple.groom.charAt(0)}
-            </span>
-          </span>
+          
         </div>
 
         <div className="rise" style={delay(300)}>

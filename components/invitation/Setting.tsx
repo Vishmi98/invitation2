@@ -34,11 +34,8 @@ export function Setting() {
             {/* Circular lace map frame */}
             <div className="relative mx-auto mt-6 aspect-square w-full max-w-[22rem]">
 
-              {/* White background behind the lace */}
-              <div className="absolute inset-0 rounded-full bg-white" />
-
               {/* Google Map */}
-              <div className="absolute inset-[18%] overflow-hidden rounded-full bg-white">
+              <div className="absolute inset-[16%] overflow-hidden rounded-full bg-white">
                 <iframe
                   src={mapsEmbedUrl(venue.mapQuery)}
                   title={`${copy.setting.mapOf} ${venue.name}`}
@@ -52,7 +49,7 @@ export function Setting() {
               <div
                 className="pointer-events-none absolute inset-0 rounded-full bg-center bg-no-repeat"
                 style={{
-                  backgroundImage: "url('/images/placeholders/init.png')",
+                  backgroundImage: "url('/images/placeholders/bg.png')",
                   backgroundSize: "100% 100%",
                   backgroundPosition: "center center",
                 }}
