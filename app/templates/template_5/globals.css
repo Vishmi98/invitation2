@@ -811,6 +811,7 @@
 
   .autumn-main {
     width: min(100% - 1.25rem, 70rem);
+    background-attachment: scroll, scroll;
   }
 
 }
