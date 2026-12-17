@@ -11,7 +11,7 @@ import { GuestName } from "./GuestName";
 type Phase = "unlit" | "lit" | "opening" | "open";
 
 /** The chapel window around the candle: a gold arch with a rose window and white roses (transparent PNG). */
-const WINDOW_ART = "/images/template_4/Rosette.png";
+const WINDOW_ART = "/images/template_4/cover_bg.png";
 
 /**
  * Full-screen opening: a candle inside a chapel window at dusk. Tapping the candle starts the
