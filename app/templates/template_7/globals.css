@@ -1,0 +1,1221 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-script: var(--font-great-vibes), "Brush Script MT", cursive;
+  --font-label: var(--font-montserrat), Arial, sans-serif;
+}
+
+:root {
+  --burgundy: #5d060c;
+  --burgundy-deep: #420408;
+  --burgundy-rich: #741017;
+  --mauve: #8c565d;
+  --mauve-dark: #6b3c42;
+  --ivory: #f6f2ea;
+  --ivory-soft: #faf7f2;
+  --paper: #fdfbf8;
+  --parchment: #ede4d2;
+  --ink: #44332f;
+  --muted: #76615b;
+  --gold: #c8a86b;
+  --gold-soft: #e2cfa6;
+  --cream-text: #f7efe5;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 1rem;
+  }
+
+  html[data-js]:not([data-opened]) {
+    overflow: hidden;
+  }
+
+  body {
+    min-width: 320px;
+    margin: 0;
+    overflow-x: hidden;
+    background:
+      radial-gradient(circle at 18% 12%, rgb(140 86 93 / 0.22), transparent 34rem),
+      radial-gradient(circle at 82% 84%, rgb(93 6 12 / 0.24), transparent 34rem),
+      linear-gradient(160deg, #3c1418 0%, #2a0c0f 55%, #46171b 100%);
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 18px;
+    line-height: 1.55;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  ::selection {
+    background: var(--burgundy);
+    color: var(--cream-text);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* =====================================================================
+     COVER: Dusty Mauve Envelope + Wax Seal (template_7/1.png)
+     ===================================================================== */
+  html:not([data-js]) .crimson-cover {
+    display: none;
+  }
+
+  .crimson-cover {
+    position: fixed;
+    z-index: 100;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 50% 45%, rgb(140 86 93 / 0.45), transparent 60%),
+      linear-gradient(180deg, #5d3238 0%, #482126 100%);
+    transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.75s ease;
+  }
+
+  .crimson-cover[data-phase="opening"] {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .crimson-cover__envelope {
+    position: relative;
+    width: min(100vw, 31rem);
+    height: 100dvh;
+    max-height: 58rem;
+    overflow: hidden;
+    background: var(--mauve);
+    box-shadow: 0 30px 90px rgb(15 2 4 / 0.65);
+    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .crimson-cover[data-phase="opening"] .crimson-cover__envelope {
+    transform: scale(1.06) translateY(-1.5rem);
+  }
+
+  .crimson-cover__image {
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .crimson-cover__vignette {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(
+        180deg,
+        rgb(48 16 20 / 0.42) 0%,
+        transparent 28%,
+        transparent 70%,
+        rgb(48 16 20 / 0.52) 100%
+      );
+    pointer-events: none;
+  }
+
+  .crimson-cover__guest {
+    position: absolute;
+    top: max(3.2rem, 8dvh);
+    left: 1.5rem;
+    right: 1.5rem;
+    display: grid;
+    justify-items: center;
+    gap: 0.25rem;
+    color: var(--cream-text);
+    text-align: center;
+    text-shadow: 0 2px 12px rgb(34 6 8 / 0.48);
+    pointer-events: none;
+  }
+
+  .crimson-cover__guest span {
+    font-family: var(--font-label);
+    font-size: 0.58rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    opacity: 0.88;
+  }
+
+  .crimson-cover__guest strong {
+    font-family: var(--font-script);
+    font-size: clamp(2.1rem, 8vw, 2.85rem);
+    font-weight: 400;
+    line-height: 1.1;
+  }
+
+  .crimson-cover__seal-hit {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 9.2rem;
+    height: 9.2rem;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+    transform: translate(-50%, -50%);
+  }
+
+  .crimson-cover__pulse {
+    position: absolute;
+    inset: 0.4rem;
+    border: 1.5px solid rgb(226 207 166 / 0.72);
+    border-radius: 50%;
+    opacity: 0;
+    animation: crimson-seal-pulse 2.6s ease-out infinite;
+  }
+
+  .crimson-cover__cta {
+    position: absolute;
+    bottom: max(2.8rem, 7dvh);
+    left: 50%;
+    border: 1px solid rgb(247 239 229 / 0.55);
+    border-radius: 999px;
+    background: rgb(66 4 8 / 0.62);
+    backdrop-filter: blur(6px);
+    padding: 0.72rem 1.7rem;
+    color: var(--cream-text);
+    font-family: var(--font-label);
+    font-size: 0.58rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    cursor: pointer;
+    transform: translateX(-50%);
+    transition: background-color 0.25s ease, border-color 0.25s ease;
+  }
+
+  .crimson-cover__cta:hover {
+    border-color: var(--gold-soft);
+    background: rgb(93 6 12 / 0.85);
+  }
+
+  @keyframes crimson-seal-pulse {
+    0% {
+      transform: scale(0.92);
+      opacity: 0.75;
+    }
+    70% {
+      transform: scale(1.22);
+      opacity: 0;
+    }
+    100% {
+      transform: scale(1.22);
+      opacity: 0;
+    }
+  }
+
+  /* =====================================================================
+     MUSIC FLOATING BUTTON
+     ===================================================================== */
+  .crimson-music-button {
+    position: fixed;
+    z-index: 90;
+    right: 1rem;
+    bottom: 1rem;
+    display: grid;
+    width: 2.9rem;
+    height: 2.9rem;
+    place-items: center;
+    border: 1px solid rgb(226 207 166 / 0.7);
+    border-radius: 999px;
+    background: rgb(93 6 12 / 0.92);
+    color: var(--cream-text);
+    box-shadow: 0 10px 28px rgb(24 2 4 / 0.36);
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+  }
+
+  .crimson-music-button:hover {
+    background: var(--burgundy-deep);
+    transform: translateY(-1px);
+  }
+
+  /* =====================================================================
+     STATIONERY SHELL & SHARED TYPOGRAPHY
+     ===================================================================== */
+  .crimson-shell {
+    display: flex;
+    justify-content: center;
+    min-height: 100dvh;
+    padding: 0;
+  }
+
+  .crimson-page {
+    position: relative;
+    width: 100%;
+    max-width: 31rem;
+    overflow: hidden;
+    background: var(--ivory);
+    box-shadow: 0 28px 90px rgb(12 2 3 / 0.55);
+  }
+
+  .crimson-kicker {
+    margin: 0;
+    color: var(--muted);
+    font-family: var(--font-label);
+    font-size: 0.6rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+  }
+
+  .crimson-script-heading {
+    margin: 0.35rem 0 1rem;
+    color: var(--burgundy);
+    font-family: var(--font-script);
+    font-size: clamp(2.5rem, 11vw, 3.25rem);
+    font-weight: 400;
+    line-height: 1.05;
+  }
+
+  .crimson-body-text {
+    max-width: 24rem;
+    margin: 0 auto;
+    color: var(--ink);
+    font-size: 1rem;
+    line-height: 1.62;
+  }
+
+  .crimson-btn {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    padding: 0.65rem 1.05rem;
+    font-family: var(--font-label);
+    font-size: 0.56rem;
+    letter-spacing: 0.16em;
+    line-height: 1.3;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .crimson-btn--solid {
+    border: 1px solid var(--burgundy);
+    background: var(--burgundy);
+    color: var(--cream-text);
+  }
+
+  .crimson-btn--solid:hover {
+    border-color: var(--burgundy-deep);
+    background: var(--burgundy-deep);
+  }
+
+  .crimson-btn--outline {
+    border: 1px solid var(--burgundy);
+    background: transparent;
+    color: var(--burgundy);
+  }
+
+  .crimson-btn--outline:hover {
+    background: rgb(93 6 12 / 0.08);
+  }
+
+  /* =====================================================================
+     1. HERO: Burgundy Baroque Oval Frame on Embossed Damask (template_7/2.png)
+     ===================================================================== */
+  .crimson-hero {
+    position: relative;
+    display: grid;
+    width: 100%;
+    aspect-ratio: 989 / 1590;
+    place-items: center;
+    overflow: hidden;
+    background: var(--ivory);
+  }
+
+  .crimson-hero__bg {
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .crimson-hero__content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    width: 68%;
+    max-width: 19rem;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.5rem 0.4rem;
+    color: var(--cream-text);
+    text-align: center;
+    text-shadow: 0 2px 10px rgb(34 2 4 / 0.32);
+  }
+
+  .crimson-hero__eyebrow {
+    margin: 0 0 1.25rem;
+    color: var(--gold-soft);
+    font-family: var(--font-label);
+    font-size: 0.54rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+  }
+
+  .crimson-hero__names {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+    font-family: var(--font-script);
+    font-size: clamp(3.1rem, 13.5vw, 4.35rem);
+    font-weight: 400;
+    line-height: 0.86;
+  }
+
+  .crimson-hero__names i {
+    margin: 0.12rem 0 0.25rem;
+    color: var(--gold-soft);
+    font-size: 0.62em;
+    font-style: normal;
+  }
+
+  .crimson-hero__divider {
+    display: flex;
+    width: 5.5rem;
+    align-items: center;
+    justify-content: center;
+    margin: 1.3rem 0 0.9rem;
+  }
+
+  .crimson-hero__divider::before,
+  .crimson-hero__divider::after {
+    height: 1px;
+    flex: 1;
+    background: rgb(226 207 166 / 0.52);
+    content: "";
+  }
+
+  .crimson-hero__divider span {
+    width: 5px;
+    height: 5px;
+    margin-inline: 0.5rem;
+    background: var(--gold);
+    transform: rotate(45deg);
+  }
+
+  .crimson-hero__date {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1rem, 4vw, 1.22rem);
+    letter-spacing: 0.22em;
+  }
+
+  .crimson-hero__venue {
+    margin: 0.7rem 0 0;
+    color: rgb(247 239 229 / 0.82);
+    font-family: var(--font-label);
+    font-size: 0.48rem;
+    letter-spacing: 0.2em;
+    line-height: 1.65;
+    text-transform: uppercase;
+  }
+
+  /* =====================================================================
+     2. COUNTDOWN BAND: Deep Burgundy Velvet
+     ===================================================================== */
+  .crimson-countdown {
+    position: relative;
+    background:
+      radial-gradient(circle at 50% 0%, rgb(138 30 38 / 0.36), transparent 18rem),
+      linear-gradient(180deg, #5d060c 0%, #4e0409 100%);
+    padding: 2.9rem 1.5rem 2.7rem;
+    color: var(--cream-text);
+    text-align: center;
+  }
+
+  .crimson-countdown__title {
+    margin: 0 0 1.65rem;
+    color: var(--cream-text);
+    font-family: var(--font-script);
+    font-size: clamp(2.15rem, 9vw, 2.75rem);
+    font-weight: 400;
+    line-height: 1.1;
+  }
+
+  .crimson-countdown__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+    max-width: 24rem;
+    margin-inline: auto;
+  }
+
+  .crimson-countdown__unit {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .crimson-countdown__unit:not(:last-child)::after {
+    position: absolute;
+    top: 0.45rem;
+    right: -0.25rem;
+    height: 1.6rem;
+    width: 1px;
+    background: rgb(226 207 166 / 0.22);
+    content: "";
+  }
+
+  .crimson-countdown__number {
+    font-family: var(--font-display);
+    font-size: clamp(1.85rem, 7.5vw, 2.5rem);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    letter-spacing: 0.04em;
+  }
+
+  .crimson-countdown__label {
+    color: rgb(247 239 229 / 0.72);
+    font-family: var(--font-label);
+    font-size: 0.48rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .crimson-countdown__note {
+    margin: 1.75rem 0 0;
+    color: rgb(247 239 229 / 0.8);
+    font-size: 0.92rem;
+    font-style: italic;
+    letter-spacing: 0.02em;
+  }
+
+  /* =====================================================================
+     3. LACE + NOTE + ENGRAVED CANDELABRA (template_7/3.png)
+     ===================================================================== */
+  .crimson-note {
+    position: relative;
+    display: flex;
+    width: 100%;
+    aspect-ratio: 836 / 1880;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    overflow: hidden;
+    background: var(--ivory);
+  }
+
+  .crimson-note__bg {
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .crimson-note__content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 23% 11% 45%;
+    text-align: center;
+  }
+
+  .crimson-note__body {
+    max-width: 21rem;
+    margin: 0.4rem auto 0;
+    color: var(--ink);
+    font-size: clamp(0.96rem, 3.8vw, 1.06rem);
+    line-height: 1.7;
+  }
+
+  .crimson-note__signature {
+    margin: 1.65rem 0 0;
+    color: var(--burgundy);
+    font-family: var(--font-script);
+    font-size: clamp(2rem, 8.5vw, 2.55rem);
+    line-height: 1;
+  }
+
+  /* =====================================================================
+     4. SAVE THE DATE & PRINTED CALENDAR
+     ===================================================================== */
+  .crimson-save {
+    position: relative;
+    background:
+      repeating-linear-gradient(
+        0deg,
+        rgb(93 6 12 / 0.014) 0 1px,
+        transparent 1px 4px
+      ),
+      var(--ivory-soft);
+    padding: 4.5rem 1.75rem 4rem;
+    text-align: center;
+  }
+
+  .crimson-calendar {
+    position: relative;
+    max-width: 22rem;
+    margin: 2.5rem auto 2rem;
+    padding: 1.65rem 1.35rem 1.5rem;
+    background: var(--paper);
+    box-shadow: 0 10px 30px rgb(68 51 47 / 0.06);
+  }
+
+  .crimson-calendar__corner {
+    position: absolute;
+    width: 0.9rem;
+    height: 0.9rem;
+    border-color: rgb(93 6 12 / 0.48);
+    border-style: solid;
+    pointer-events: none;
+  }
+
+  .crimson-calendar__corner--tl {
+    top: 0;
+    left: 0;
+    border-width: 1px 0 0 1px;
+  }
+
+  .crimson-calendar__corner--tr {
+    top: 0;
+    right: 0;
+    border-width: 1px 1px 0 0;
+  }
+
+  .crimson-calendar__corner--bl {
+    bottom: 0;
+    left: 0;
+    border-width: 0 0 1px 1px;
+  }
+
+  .crimson-calendar__corner--br {
+    bottom: 0;
+    right: 0;
+    border-width: 0 1px 1px 0;
+  }
+
+  .crimson-calendar__month {
+    margin: 0 0 1.05rem;
+    color: var(--burgundy);
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+  }
+
+  .crimson-calendar__weekdays,
+  .crimson-calendar__days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.3rem 0.1rem;
+  }
+
+  .crimson-calendar__weekdays {
+    margin-bottom: 0.65rem;
+    border-block-end: 1px solid rgb(93 6 12 / 0.16);
+    padding-bottom: 0.5rem;
+    color: var(--muted);
+    font-family: var(--font-label);
+    font-size: 0.52rem;
+    letter-spacing: 0.1em;
+  }
+
+  .crimson-calendar__day {
+    position: relative;
+    display: grid;
+    height: 2.05rem;
+    place-items: center;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 0.96rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .crimson-calendar__day--target {
+    color: var(--burgundy);
+    font-weight: 700;
+  }
+
+  .crimson-calendar__ring {
+    position: absolute;
+    width: 2.15rem;
+    height: 2rem;
+    color: var(--burgundy);
+    pointer-events: none;
+  }
+
+  .crimson-save__actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.7rem;
+    max-width: 22rem;
+    margin: 0 auto;
+  }
+
+  .crimson-save__ics {
+    display: inline-block;
+    margin-top: 1.15rem;
+    color: var(--muted);
+    font-family: var(--font-label);
+    font-size: 0.54rem;
+    letter-spacing: 0.14em;
+    text-underline-offset: 4px;
+    text-transform: uppercase;
+  }
+
+  .crimson-save__ics:hover {
+    color: var(--burgundy);
+  }
+
+  /* =====================================================================
+     5. OUR STORY + RINGS + MONOCHROME OVAL PORTRAIT FRAME
+     ===================================================================== */
+  .crimson-story {
+    position: relative;
+    background: var(--ivory);
+    padding: 3.75rem 1.75rem 4.75rem;
+    border-block-start: 1px solid rgb(93 6 12 / 0.1);
+    text-align: center;
+  }
+
+  .crimson-story__rings {
+    width: 5.5rem;
+    height: auto;
+    margin: 0 auto 1.1rem;
+    color: var(--burgundy);
+  }
+
+  .crimson-story__prose {
+    display: grid;
+    gap: 1.05rem;
+    max-width: 23rem;
+    margin: 0.75rem auto 2.85rem;
+    color: var(--ink);
+    font-size: 1rem;
+    line-height: 1.68;
+  }
+
+  .crimson-story__prose p {
+    margin: 0;
+  }
+
+  .crimson-portrait {
+    position: relative;
+    width: min(78%, 18.5rem);
+    aspect-ratio: 4 / 5;
+    margin: 0 auto;
+    padding: 1.15rem;
+    background: var(--paper);
+    border: 1px solid rgb(206 196 184 / 0.65);
+    border-radius: 1.1rem;
+    box-shadow:
+      0 18px 40px rgb(68 51 47 / 0.1),
+      inset 0 0 0 6px var(--ivory),
+      inset 0 0 0 7px rgb(206 196 184 / 0.52);
+  }
+
+  /* Vintage scalloped embossed border ornament */
+  .crimson-portrait__lace {
+    position: absolute;
+    inset: -0.45rem;
+    border: 6px dotted var(--paper);
+    border-radius: 1.55rem;
+    box-shadow: 0 6px 20px rgb(68 51 47 / 0.08);
+    pointer-events: none;
+  }
+
+  .crimson-portrait__mat {
+    position: relative;
+    display: grid;
+    width: 100%;
+    height: 100%;
+    place-items: center;
+    padding: 0.55rem;
+    border: 1px solid rgb(93 6 12 / 0.18);
+    border-radius: 50%;
+    background: var(--ivory-soft);
+  }
+
+  .crimson-portrait__oval {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 50%;
+    box-shadow: inset 0 0 18px rgb(0 0 0 / 0.18);
+  }
+
+  .crimson-portrait__img {
+    object-fit: cover;
+    object-position: center 22%;
+    filter: grayscale(100%) contrast(1.06) brightness(0.98);
+  }
+
+  /* =====================================================================
+     6. BURGUNDY VELVET + SCALLOPED CREAM DOILY (DRESS CODE & VENUE)
+     ===================================================================== */
+  .crimson-doily-section {
+    background:
+      radial-gradient(circle at 50% 45%, rgb(138 30 38 / 0.34), transparent 22rem),
+      var(--burgundy);
+    padding: 3.75rem 1.8rem;
+  }
+
+  .crimson-doily {
+    position: relative;
+    max-width: 23.5rem;
+    margin: 0 auto;
+    padding: 0.85rem;
+    background: var(--parchment);
+    border-radius: 0.6rem;
+    box-shadow: 0 22px 50px rgb(24 2 4 / 0.42);
+  }
+
+  /* Scalloped doily border edge */
+  .crimson-doily::before {
+    position: absolute;
+    inset: -0.42rem;
+    border: 10px dotted var(--parchment);
+    border-radius: 0.9rem;
+    content: "";
+    pointer-events: none;
+  }
+
+  .crimson-doily__inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: 1px solid rgb(93 6 12 / 0.25);
+    padding: 2.3rem 1.45rem 2.2rem;
+    text-align: center;
+  }
+
+  .crimson-doily__crest {
+    width: 6.2rem;
+    height: auto;
+    margin-bottom: 0.95rem;
+    color: var(--burgundy);
+  }
+
+  .crimson-doily__heading {
+    margin: 0.4rem 0 0.85rem;
+    color: var(--burgundy);
+    font-family: var(--font-display);
+    font-size: 1.9rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    line-height: 1.1;
+  }
+
+  .crimson-doily__venue {
+    margin: 0.35rem 0 0.55rem;
+    color: var(--burgundy);
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-weight: 600;
+    line-height: 1.15;
+  }
+
+  .crimson-doily__text {
+    max-width: 19rem;
+    margin: 0;
+    color: var(--ink);
+    font-size: 0.95rem;
+    line-height: 1.58;
+  }
+
+  .crimson-swatches {
+    display: flex;
+    justify-content: center;
+    gap: 0.55rem;
+    margin-top: 1.35rem;
+  }
+
+  .crimson-swatches span {
+    width: 2rem;
+    height: 2rem;
+    border: 2.5px solid var(--paper);
+    border-radius: 50%;
+    box-shadow: 0 3px 10px rgb(66 4 8 / 0.16);
+  }
+
+  .crimson-doily__rule {
+    display: flex;
+    width: 9rem;
+    align-items: center;
+    margin: 1.75rem 0 1.45rem;
+  }
+
+  .crimson-doily__rule::before,
+  .crimson-doily__rule::after {
+    height: 1px;
+    flex: 1;
+    background: rgb(93 6 12 / 0.28);
+    content: "";
+  }
+
+  .crimson-doily__rule span {
+    width: 5px;
+    height: 5px;
+    margin-inline: 0.55rem;
+    background: var(--burgundy);
+    transform: rotate(45deg);
+  }
+
+  .crimson-doily__map {
+    margin-top: 1.3rem;
+    min-width: 11.5rem;
+  }
+
+  /* =====================================================================
+     7. VERTICAL ENGRAVED TIMELINE
+     ===================================================================== */
+  .crimson-timeline {
+    background: var(--ivory-soft);
+    padding: 4.5rem 1.75rem 4.25rem;
+    text-align: center;
+  }
+
+  .crimson-timeline__list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    max-width: 21rem;
+    margin: 2.3rem auto 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .crimson-timeline__item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    padding-bottom: 2.4rem;
+  }
+
+  .crimson-timeline__item:not(:last-child)::after {
+    display: block;
+    width: 1px;
+    height: 2.2rem;
+    margin-top: 1.35rem;
+    background: rgb(93 6 12 / 0.22);
+    content: "";
+  }
+
+  .crimson-timeline__item:last-child {
+    padding-bottom: 0;
+  }
+
+  .crimson-timeline__icon {
+    width: 4.8rem;
+    height: 4.8rem;
+    margin-bottom: 0.65rem;
+    color: var(--burgundy);
+  }
+
+  .crimson-timeline__time {
+    color: var(--burgundy);
+    font-family: var(--font-script);
+    font-size: 2.15rem;
+    line-height: 1.1;
+  }
+
+  .crimson-timeline__title {
+    margin: 0.25rem 0 0.35rem;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 1.18rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+
+  .crimson-timeline__note {
+    max-width: 17.5rem;
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  /* =====================================================================
+     8. STRIPED VINTAGE RSVP CARD
+     ===================================================================== */
+  .crimson-rsvp-section {
+    background:
+      repeating-linear-gradient(
+        90deg,
+        #f5efe6 0 11px,
+        #d6b3b3 11px 13px,
+        #7f2329 13px 16px,
+        #d6b3b3 16px 18px
+      );
+    padding: 3.75rem 1.35rem 4.25rem;
+  }
+
+  .crimson-rsvp-card {
+    position: relative;
+    max-width: 24.5rem;
+    margin: 0 auto;
+    padding: 0.65rem;
+    background: var(--paper);
+    border: 1px solid rgb(93 6 12 / 0.35);
+    box-shadow: 0 22px 52px rgb(42 6 8 / 0.28);
+  }
+
+  .crimson-rsvp-card__inner {
+    border: 2px solid var(--burgundy);
+    outline: 1px solid rgb(93 6 12 / 0.32);
+    outline-offset: -6px;
+    padding: 2.6rem 1.45rem 2.3rem;
+    text-align: center;
+  }
+
+  .crimson-rsvp-card__deadline {
+    max-width: 19rem;
+    margin: 0 auto 1.8rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+
+  .crimson-rsvp__form {
+    text-align: left;
+  }
+
+  .crimson-rsvp__form > label,
+  .crimson-rsvp__form legend {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--burgundy);
+    font-family: var(--font-label);
+    font-size: 0.54rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .crimson-rsvp__form input[type="text"] {
+    width: 100%;
+    border: 0;
+    border-block-end: 1px solid rgb(93 6 12 / 0.38);
+    background: transparent;
+    padding: 0.6rem 0;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+  }
+
+  .crimson-rsvp__form input[type="text"]::placeholder {
+    color: rgb(118 97 91 / 0.65);
+  }
+
+  .crimson-rsvp__form fieldset {
+    margin: 1.45rem 0 0;
+    border: 0;
+    padding: 0;
+  }
+
+  .crimson-rsvp__choices {
+    display: grid;
+    gap: 0.55rem;
+  }
+
+  .crimson-rsvp__choices label {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    border: 1px solid rgb(93 6 12 / 0.24);
+    padding: 0.72rem 0.9rem;
+    font-size: 0.98rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .crimson-rsvp__choices label:has(input:checked) {
+    border-color: var(--burgundy);
+    background: rgb(93 6 12 / 0.07);
+  }
+
+  .crimson-rsvp__choices input[type="radio"] {
+    accent-color: var(--burgundy);
+  }
+
+  .crimson-rsvp__guests {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.15rem;
+  }
+
+  .crimson-rsvp__guests legend {
+    width: 100%;
+    text-align: center;
+  }
+
+  .crimson-rsvp__guests button {
+    width: 2.4rem;
+    height: 2.4rem;
+    border: 1px solid rgb(93 6 12 / 0.45);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--burgundy);
+    font-size: 1.15rem;
+    cursor: pointer;
+  }
+
+  .crimson-rsvp__guests button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  .crimson-rsvp__guests output {
+    min-width: 2rem;
+    text-align: center;
+    color: var(--burgundy);
+    font-size: 1.7rem;
+  }
+
+  .crimson-rsvp__submit {
+    width: 100%;
+    min-height: 2.95rem;
+    margin-top: 1.8rem;
+    border: 1px solid var(--burgundy);
+    background: var(--burgundy);
+    color: var(--cream-text);
+    font-family: var(--font-label);
+    font-size: 0.56rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+
+  .crimson-rsvp__submit:hover:not(:disabled) {
+    background: var(--burgundy-deep);
+  }
+
+  .crimson-rsvp__submit:disabled {
+    opacity: 0.65;
+    cursor: wait;
+  }
+
+  .crimson-rsvp__error {
+    margin: 0.45rem 0 0;
+    color: #9e1b24;
+    font-size: 0.88rem;
+  }
+
+  .crimson-rsvp__honeypot {
+    position: absolute;
+    left: -9999px;
+  }
+
+  .crimson-rsvp__thanks {
+    display: grid;
+    gap: 0.55rem;
+    padding: 1rem 0 0.5rem;
+  }
+
+  .crimson-rsvp__thanks strong {
+    color: var(--burgundy);
+    font-family: var(--font-script);
+    font-size: 3.1rem;
+    font-weight: 400;
+    line-height: 1;
+  }
+
+  .crimson-rsvp__thanks span {
+    color: var(--ink);
+    font-size: 1rem;
+  }
+
+  /* =====================================================================
+     9. FOOTER
+     ===================================================================== */
+  .crimson-footer {
+    display: grid;
+    justify-items: center;
+    gap: 0.35rem;
+    background:
+      radial-gradient(circle at 50% 0%, rgb(138 30 38 / 0.28), transparent 16rem),
+      var(--burgundy-deep);
+    padding: 3.4rem 1.5rem 3.6rem;
+    color: var(--cream-text);
+    text-align: center;
+  }
+
+  .crimson-footer__eyebrow {
+    margin: 0;
+    color: var(--gold-soft);
+    font-family: var(--font-label);
+    font-size: 0.52rem;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+  }
+
+  .crimson-footer__names {
+    font-family: var(--font-script);
+    font-size: clamp(2.8rem, 12vw, 3.6rem);
+    font-weight: 400;
+    line-height: 1.05;
+  }
+
+  .crimson-footer__date {
+    margin-top: 0.25rem;
+    color: rgb(247 239 229 / 0.78);
+    font-family: var(--font-display);
+    font-size: 1rem;
+    letter-spacing: 0.22em;
+  }
+
+  /* =====================================================================
+     SCROLL REVEAL ANIMATION
+     ===================================================================== */
+  html[data-js] [data-reveal] {
+    opacity: 0;
+    transform: translateY(1.2rem);
+    transition: opacity 0.75s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  html[data-js] [data-reveal][data-shown] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (min-width: 640px) {
+  .crimson-shell {
+    padding: 2rem 1rem;
+  }
+
+  .crimson-page {
+    border-radius: 0.35rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crimson-cover__pulse {
+    animation: none;
+  }
+
+  html[data-js] [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

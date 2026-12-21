@@ -17,6 +17,7 @@ export const templates = [
   { slug: "template_4", name: "Candlelit Grace", image: "/images/4.png" },
   { slug: "template_5", name: "Autumn Vow", image: "/images/5.png" },
   { slug: "template_6", name: "Forest Vow", image: "/images/6.png" },
+  { slug: "template_7", name: "Crimson Lace", image: "/images/template_7/1.png" },
 ] as const satisfies readonly TemplateInfo[];
 
 export function templateHref(slug: string): string {
