@@ -40,6 +40,9 @@ export const invitation = {
     deadline: "30 September 2027",
     maxGuests: 4,
   },
+  audio: {
+    music: "/audio/atlasaudio-beautiful-wedding-645075.mp3" as string | null,
+  },
 } as const;
 
 export function mapsUrl(query: string): string {

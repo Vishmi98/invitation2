@@ -180,9 +180,30 @@
     cursor: pointer;
   }
 
-  .forest-cover[data-opening="true"] {
+  .forest-cover[data-phase="opening"] {
     opacity: 0;
     visibility: hidden;
+  }
+
+  .forest-music-button {
+    position: fixed;
+    z-index: 90;
+    right: 1rem;
+    bottom: 1rem;
+    display: grid;
+    width: 3rem;
+    height: 3rem;
+    place-items: center;
+    border: 1px solid rgb(239 229 210 / 0.7);
+    border-radius: 999px;
+    background: rgb(24 53 47 / 0.92);
+    color: var(--ivory);
+    box-shadow: 0 8px 24px rgb(16 41 36 / 0.24);
+    cursor: pointer;
+  }
+
+  .forest-music-button:hover {
+    background: var(--forest-deep);
   }
 
   .forest-page {

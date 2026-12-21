@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { invitation, mapsUrl } from "@/templates/template_6/content/invitation";
 import { googleCalendarUrl } from "@/templates/template_6/lib/calendar";
+import { MusicButton } from "./MusicButton";
 import { RevealObserver } from "./RevealObserver";
 import { RsvpForm } from "./RsvpForm";
 
@@ -151,6 +152,7 @@ export function Invitation() {
         <strong>{invitation.couple.bride} &amp; {invitation.couple.groom}</strong>
         <span>{invitation.event.shortDate}</span>
       </footer>
+      <MusicButton />
     </>
   );
 }

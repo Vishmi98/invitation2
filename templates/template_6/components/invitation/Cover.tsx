@@ -2,30 +2,41 @@
 
 import { useState } from "react";
 import { invitation } from "@/templates/template_6/content/invitation";
+import { startMusic } from "@/templates/template_6/lib/audio";
 import { GuestName } from "./GuestName";
 
+type Phase = "closed" | "opening" | "open";
+
 export function Cover() {
-  const [opening, setOpening] = useState(false);
-  const [open, setOpen] = useState(false);
+  const [phase, setPhase] = useState<Phase>("closed");
+  if (phase === "open") return null;
 
   function openInvitation() {
-    if (opening || open) return;
-    setOpening(true);
+    if (phase !== "closed") return;
+    setPhase("opening");
+    if (invitation.audio.music) startMusic(invitation.audio.music);
     window.scrollTo(0, 0);
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const revealDelay = reducedMotion ? 0 : 1600;
+    const closeDelay = reducedMotion ? 50 : 2300;
     window.setTimeout(() => {
       document.documentElement.dataset.opened = "";
-    }, 500);
-    window.setTimeout(() => setOpen(true), 1100);
+    }, revealDelay);
+    window.setTimeout(() => setPhase("open"), closeDelay);
   }
 
-  if (open) return null;
-
   return (
-    <div className="forest-cover" data-opening={opening ? "true" : "false"} role="dialog" aria-modal="true">
+    <div
+      className="forest-cover"
+      data-phase={phase}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="forest-cover-title"
+    >
       <div className="forest-cover__wash" />
       <div className="forest-cover__frame">
         <p className="forest-cover__eyebrow">You are invited</p>
-        <p className="forest-cover__script">
+        <p id="forest-cover-title" className="forest-cover__script">
           {invitation.couple.bride}
           <span>&amp;</span>
           {invitation.couple.groom}
@@ -39,8 +50,13 @@ export function Cover() {
           <span>For</span>
           <strong><GuestName /></strong>
         </div>
-        <button type="button" onClick={openInvitation} disabled={opening} className="forest-cover__button">
-          <span>{opening ? "Opening…" : "Open invitation"}</span>
+        <button
+          type="button"
+          onClick={openInvitation}
+          disabled={phase !== "closed"}
+          className="forest-cover__button"
+        >
+          <span>{phase === "opening" ? "Opening…" : "Open invitation"}</span>
         </button>
       </div>
     </div>
