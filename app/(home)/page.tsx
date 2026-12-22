@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { templateHref, templates } from "@/templates";
+import AuthNavbar from "@/modules/auth/ui/AuthNavbar";
 import { TemplateLink } from "./TemplateLink";
 import { UnlockDialog } from "./UnlockDialog";
 
@@ -20,7 +21,9 @@ export default function HomePage() {
         className="pointer-events-none absolute -right-32 -top-24 size-[26rem] rounded-full bg-[#f3dd9e] opacity-40 blur-3xl"
       />
 
-      <header className="relative mx-auto max-w-3xl px-6 pb-12 pt-20 text-center sm:pt-28">
+      <AuthNavbar />
+
+      <header className="relative mx-auto max-w-3xl px-6 pb-12 pt-20 text-center">
         <p className="text-xs font-semibold uppercase tracking-[0.35em] text-[#a68545]">Online wedding invitations</p>
         <h1 className="mt-5 font-script text-6xl leading-none text-[#5b4a2f] sm:text-7xl md:text-8xl">
           Choose your invitation
@@ -50,7 +53,7 @@ export default function HomePage() {
         </p>
       </header>
 
-      <main className="relative mx-auto max-w-5xl px-5 pb-24">
+      <main id="templates" className="relative mx-auto max-w-5xl scroll-mt-6 px-5 pb-24">
         <h2 className="sr-only">Templates</h2>
         {/* Two per row on phones (an odd last card is centred), three per row from sm up */}
         <ul className="flex flex-wrap justify-center gap-x-5 gap-y-12 sm:gap-x-10">
