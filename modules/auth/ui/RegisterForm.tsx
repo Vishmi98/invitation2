@@ -1,15 +1,14 @@
 "use client";
 
-import {
-    userRegisterInitialValues,
-    userRegisterValidationSchema,
-} from "@/modules/auth/auth.utils";
-import { userRegister } from "@/modules/auth/auth.service";
-import { UserType } from "@/modules/auth/auth.types";
-import { ErrorMessage, Field, Form, Formik, type FormikHelpers } from "formik";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { ErrorMessage, Field, Form, Formik, type FormikHelpers } from "formik";
+
+import { UserType } from "../auth.types";
+import { userRegister } from "../auth.service";
+import { userRegisterInitialValues, userRegisterValidationSchema } from "../auth.utils";
+
 
 const RegisterForm = () => {
     const router = useRouter();

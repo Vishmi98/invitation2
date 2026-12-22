@@ -1,5 +1,5 @@
-
 import type { Metadata } from "next";
+
 import AuthPageShell from "@/modules/auth/ui/AuthPageShell";
 import RegisterForm from "@/modules/auth/ui/RegisterForm";
 

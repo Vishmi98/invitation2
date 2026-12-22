@@ -1,16 +1,16 @@
 "use client";
 
-import { userLogin } from "@/modules/auth/auth.service";
-import {
-  userLoginInitialValues,
-  userLoginValidationSchema,
-} from "@/modules/auth/auth.utils";
-import type { LoginFormType } from "@/modules/auth/auth.types";
-import { handleSaveCookieToken } from "@/utils/cookie.util";
-import { ErrorMessage, Field, Form, Formik, type FormikHelpers } from "formik";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { ErrorMessage, Field, Form, Formik, type FormikHelpers } from "formik";
+
+import { LoginFormType } from "../auth.types";
+import { userLogin } from "../auth.service";
+import { userLoginInitialValues, userLoginValidationSchema } from "../auth.utils";
+
+import { handleSaveCookieToken } from "@/utils/cookie.util";
+
 
 export default function LoginForm() {
   const router = useRouter();

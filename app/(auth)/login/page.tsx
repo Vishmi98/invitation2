@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+
 import AuthPageShell from "@/modules/auth/ui/AuthPageShell";
 import LoginForm from "@/modules/auth/ui/LoginForm";
 

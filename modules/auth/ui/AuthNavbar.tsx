@@ -1,13 +1,13 @@
 "use client";
 
-import { getCookieToken } from "@/utils/cookie.util";
 import Image from "next/image";
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
 
-type AuthNavbarProps = {
-  activePage?: "login" | "register";
-};
+import { AuthNavbarProps } from "../auth.types";
+
+import { getCookieToken } from "@/utils/cookie.util";
+
 
 const subscribe = () => () => {};
 const getServerSnapshot = () => false;

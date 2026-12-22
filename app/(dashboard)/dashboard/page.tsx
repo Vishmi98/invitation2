@@ -1,9 +1,11 @@
 "use client";
 
-import { handleCleanCookie } from "@/utils/cookie.util";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+
+import { handleCleanCookie } from "@/utils/cookie.util";
+
 
 export default function DashboardPage() {
   const router = useRouter();

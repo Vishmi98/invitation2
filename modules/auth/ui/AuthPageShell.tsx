@@ -1,11 +1,7 @@
-import type { ReactNode } from "react";
 import AuthNavbar from "./AuthNavbar";
 import AuthVisual from "./AuthVisual";
+import { AuthPageShellProps } from "../auth.types";
 
-type AuthPageShellProps = {
-  children: ReactNode;
-  activePage: "login" | "register";
-};
 
 export default function AuthPageShell({
   children,

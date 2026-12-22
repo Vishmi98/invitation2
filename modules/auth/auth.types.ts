@@ -1,3 +1,5 @@
+import { ReactNode } from "react";
+
 export type UserType = {
     id: number;
     fullName: string;
@@ -37,3 +39,12 @@ export type UserLoginResponseDataType = {
     message: string;
     data: { token: string }
 }
+
+export type AuthNavbarProps = {
+    activePage?: "login" | "register";
+};
+
+export type AuthPageShellProps = {
+    children: ReactNode;
+    activePage: "login" | "register";
+};
