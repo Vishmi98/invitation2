@@ -1,7 +1,7 @@
 "use server";
 
 import { cookies, headers } from "next/headers";
-import { templateHref, templates } from "@/templates";
+import { protectedTargets } from "@/templates";
 import { endSession, unlockWithCode } from "@/lib/access";
 import { SESSION_COOKIE } from "@/lib/access-cookies";
 
@@ -10,13 +10,12 @@ export type UnlockState =
   | { status: "error"; error: "wrong" | "busy" | "unavailable" }
   | { status: "ok"; href: string };
 
-/** Only a path inside the chosen template; anything else goes to the template's own page. */
-function safeNext(next: string, slug: string): string {
-  const home = templateHref(slug);
-  if (!next.startsWith("/") || next.startsWith("//") || next.includes("\\")) return home;
+/** Only a path inside the chosen protected destination; otherwise return to its home page. */
+function safeNext(next: string, href: string): string {
+  if (!next.startsWith("/") || next.startsWith("//") || next.includes("\\")) return href;
   const url = new URL(next, "http://local");
-  if (url.origin !== "http://local") return home;
-  if (url.pathname !== home && !url.pathname.startsWith(`${home}/`)) return home;
+  if (url.origin !== "http://local") return href;
+  if (url.pathname !== href && !url.pathname.startsWith(`${href}/`)) return href;
   return url.pathname + url.search;
 }
 
@@ -26,7 +25,8 @@ function safeNext(next: string, slug: string): string {
  */
 export async function unlockTemplate(_prev: UnlockState, formData: FormData): Promise<UnlockState> {
   const slug = String(formData.get("slug") ?? "");
-  if (!templates.some((template) => template.slug === slug)) return { status: "error", error: "wrong" };
+  const target = protectedTargets.find((item) => item.slug === slug);
+  if (!target) return { status: "error", error: "wrong" };
 
   const code = String(formData.get("code") ?? "")
     .trim()
@@ -52,5 +52,5 @@ export async function unlockTemplate(_prev: UnlockState, formData: FormData): Pr
     httpOnly: true,
   });
 
-  return { status: "ok", href: safeNext(String(formData.get("next") ?? ""), slug) };
+  return { status: "ok", href: safeNext(String(formData.get("next") ?? ""), target.href) };
 }

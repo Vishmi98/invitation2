@@ -2,7 +2,7 @@
 
 import { Suspense, useActionState, useEffect, useRef } from "react";
 import { useSearchParams } from "next/navigation";
-import { templates } from "@/templates";
+import { protectedTargets } from "@/templates";
 import { unlockTemplate, type UnlockState } from "./actions/unlock";
 
 const ERRORS = {
@@ -35,12 +35,12 @@ function UnlockForm({ slug, name, next, onCancel }: FormProps) {
           <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2.5" />
         </svg>
       </span>
-      <p className="mt-5 text-xs font-semibold uppercase tracking-[0.3em] text-[#a68545]">Private template</p>
+      <p className="mt-5 text-xs font-semibold uppercase tracking-[0.3em] text-[#a68545]">Private access</p>
       <h2 id="unlock-title" className="mt-1 font-script text-5xl leading-tight text-[#5b4a2f]">
         {name}
       </h2>
       <p className="mt-2 text-lg italic leading-snug text-[#5f5547]">
-        This design is protected. Enter the security code to view it.
+        This page is protected. Enter the security code to view it.
       </p>
 
       <form action={formAction} className="mt-6 text-left">
@@ -91,19 +91,19 @@ function UnlockForm({ slug, name, next, onCancel }: FormProps) {
   );
 }
 
-/** Opens whenever the address has ?unlock=<slug> for a known template. */
+/** Opens whenever the address has ?unlock=<slug> for a protected destination. */
 function Popup() {
   const params = useSearchParams();
-  const template = templates.find((item) => item.slug === params.get("unlock"));
+  const target = protectedTargets.find((item) => item.slug === params.get("unlock"));
   const next = params.get("next") ?? "";
   const dialog = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
     const element = dialog.current;
-    if (template && element && !element.open) element.showModal();
-  }, [template]);
+    if (target && element && !element.open) element.showModal();
+  }, [target]);
 
-  if (!template) return null;
+  if (!target) return null;
 
   return (
     <dialog
@@ -116,7 +116,7 @@ function Popup() {
       }}
       className="m-auto w-[min(92vw,26rem)] rounded-[1.75rem] border border-[#e8dcc3] bg-[#faf6ee] p-0 font-serif text-[#3f3a33] shadow-2xl shadow-[#3f3a33]/30 backdrop:bg-[#2f2a22]/55 backdrop:backdrop-blur-sm"
     >
-      <UnlockForm key={template.slug} slug={template.slug} name={template.name} next={next} onCancel={() => dialog.current?.close()} />
+      <UnlockForm key={target.slug} slug={target.slug} name={target.name} next={next} onCancel={() => dialog.current?.close()} />
     </dialog>
   );
 }

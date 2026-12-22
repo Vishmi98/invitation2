@@ -21,6 +21,19 @@ export const templates = [
   { slug: "template_8", name: "Ivory Editorial", image: "/images/8.png" },
 ] as const satisfies readonly TemplateInfo[];
 
+export const protectedTargets = [
+  ...templates.map((template) => ({
+    slug: template.slug,
+    name: template.name,
+    href: templateHref(template.slug),
+  })),
+  {
+    slug: "planner",
+    name: "Wedding Table Planner",
+    href: "/planner",
+  },
+] as const;
+
 export function templateHref(slug: string): string {
   return `/templates/${slug}`;
 }
