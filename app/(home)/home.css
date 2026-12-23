@@ -7,6 +7,8 @@
 @source "../(auth)";
 @source "../(dashboard)";
 @source "../../modules/auth/ui";
+@source "../../modules/home/ui";
+@source "../../modules/dashboard/ui";
 @source "../global-not-found.tsx";
 @source "../../templates/index.ts";
 
