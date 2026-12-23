@@ -1,4 +1,4 @@
-import { invitation } from "@/templates/template_1/content/invitation";
+import type { Template1Invitation } from "@/templates/template_1/content/types";
 
 /** "2026-12-31T09:30:00+05:30" → "20261231T040000Z" (pure; no current-time access). */
 export function toUtcStamp(iso: string): string {
@@ -29,11 +29,10 @@ export function daysInMonth(year: number, month: number): number {
   return [4, 6, 9, 11].includes(month) ? 30 : 31;
 }
 
-const { event } = invitation;
-const ceremony = invitation.venues[0];
-const location = `${ceremony.name}, ${ceremony.address}`;
-
-export function googleCalendarUrl(): string {
+export function googleCalendarUrl(invitation: Template1Invitation): string {
+  const { event } = invitation;
+  const ceremony = invitation.venues[0];
+  const location = `${ceremony.name}, ${ceremony.address}`;
   const params = new URLSearchParams({
     action: "TEMPLATE",
     text: event.calendarTitle,
@@ -56,7 +55,10 @@ function fold(line: string): string {
   return parts.join("\r\n ");
 }
 
-export function buildIcs(): string {
+export function buildIcs(invitation: Template1Invitation): string {
+  const { event } = invitation;
+  const ceremony = invitation.venues[0];
+  const location = `${ceremony.name}, ${ceremony.address}`;
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",

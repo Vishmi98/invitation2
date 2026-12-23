@@ -1,11 +1,12 @@
 import { copy } from "@/templates/template_1/content/copy";
-import { invitation, telHref } from "@/templates/template_1/content/invitation";
+import { telHref } from "@/templates/template_1/content/invitation";
+import type { Template1Invitation } from "@/templates/template_1/content/types";
 import { Divider } from "@/templates/template_1/components/ornaments/Divider";
 import { HydrangeaCluster } from "@/templates/template_1/components/ornaments/HydrangeaCluster";
 import { PhoneIcon } from "@/templates/template_1/components/ornaments/icons";
 import { rv } from "@/templates/template_1/lib/reveal";
 
-export function Footer() {
+export function Footer({ invitation }: { invitation: Template1Invitation }) {
   const { couple, contacts } = invitation;
 
   return (

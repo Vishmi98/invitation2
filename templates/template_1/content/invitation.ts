@@ -4,11 +4,13 @@
  * Headings and button labels that belong to the template itself are in content/copy.ts.
  */
 
-import type { InvitationCore } from "@/templates/types/invitation";
+import type {
+  Photo,
+  ScheduleIcon,
+  Template1Invitation,
+} from "./types";
 
-export type ScheduleIcon = "arrival" | "rings" | "glass" | "dinner" | "music" | "moon";
-
-export type Photo = { readonly src: string; readonly alt: string };
+export type { Photo, ScheduleIcon } from "./types";
 
 export const invitation = {
   site: {
@@ -98,7 +100,7 @@ export const invitation = {
     /** e.g. "/audio/music.mp3" (put the file in public/audio). null hides the music button. */
     music: "/audio/atlasaudio-beautiful-wedding-645075.mp3",
   },
-} as const satisfies InvitationCore;
+} as const satisfies Template1Invitation;
 
 /** Opens the place in Google Maps (app on phones, website elsewhere). */
 export function mapsSearchUrl(query: string): string {

@@ -1,5 +1,5 @@
 import { copy } from "@/templates/template_1/content/copy";
-import { invitation } from "@/templates/template_1/content/invitation";
+import type { Template1Invitation } from "@/templates/template_1/content/types";
 import { Divider } from "@/templates/template_1/components/ornaments/Divider";
 import { HydrangeaCluster } from "@/templates/template_1/components/ornaments/HydrangeaCluster";
 import { ChevronIcon } from "@/templates/template_1/components/ornaments/icons";
@@ -9,7 +9,7 @@ import { GuestGreeting } from "./GuestGreeting";
 import { LaceCard } from "./LaceCard";
 
 /** The invitation itself: a lace card under a doily monogram, framed by hydrangeas. */
-export function Hero() {
+export function Hero({ invitation }: { invitation: Template1Invitation }) {
   const { couple, families, event, venues } = invitation;
   const ceremony = venues[0];
 

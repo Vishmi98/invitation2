@@ -1,12 +1,12 @@
 import Image from "next/image";
 import { copy } from "@/templates/template_1/content/copy";
-import { invitation } from "@/templates/template_1/content/invitation";
+import type { Template1Invitation } from "@/templates/template_1/content/types";
 import { HydrangeaCluster } from "@/templates/template_1/components/ornaments/HydrangeaCluster";
 import { cn, rv } from "@/templates/template_1/lib/reveal";
 import { LaceCard } from "./LaceCard";
 import { SectionHeading } from "./SectionHeading";
 
-export function Story() {
+export function Story({ invitation }: { invitation: Template1Invitation }) {
   const { story } = invitation;
   const photo = story.photo;
 

@@ -2,10 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { copy } from "@/templates/template_1/content/copy";
-import { invitation } from "@/templates/template_1/content/invitation";
 import { Floret } from "@/templates/template_1/components/ornaments/Floret";
-
-const TARGET = Date.parse(invitation.event.start);
 
 // A shared one-second clock. The time is only read in the browser after mount,
 // never while prerendering (Cache Components forbids reading the clock there).
@@ -35,13 +32,14 @@ function subscribe(listener: () => void) {
 const pad = (n: number) => String(n).padStart(2, "0");
 
 /** Days, hours, minutes and seconds in four lace arches. */
-export function Countdown() {
+export function Countdown({ start }: { start: string }) {
+  const target = Date.parse(start);
   const current = useSyncExternalStore(
     subscribe,
     () => now,
     () => 0,
   );
-  const diff = current ? Math.max(0, TARGET - current) : null;
+  const diff = current ? Math.max(0, target - current) : null;
 
   if (diff === 0) {
     return (

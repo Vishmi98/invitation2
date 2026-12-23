@@ -1,11 +1,17 @@
 import { copy } from "@/templates/template_1/content/copy";
-import { invitation } from "@/templates/template_1/content/invitation";
+import type { Template1Invitation } from "@/templates/template_1/content/types";
 import { rv } from "@/templates/template_1/lib/reveal";
 import { LaceCard } from "./LaceCard";
 import { RsvpForm } from "./RsvpForm";
 import { SectionHeading } from "./SectionHeading";
 
-export function Rsvp() {
+export function Rsvp({
+  invitation,
+  invitationId,
+}: {
+  invitation: Template1Invitation;
+  invitationId?: string;
+}) {
   return (
     <section id="rsvp" aria-labelledby="rsvp-title" className="md:px-4 py-16 sm:py-24">
       <SectionHeading id="rsvp-title" title={copy.rsvp.title} script={copy.rsvp.script} />
@@ -16,7 +22,10 @@ export function Rsvp() {
           <p className="mt-3 text-balance text-center text-[12px] font-semibold uppercase tracking-[0.2em] text-petal">
             {copy.rsvp.replyBy} {invitation.rsvp.deadline}
           </p>
-          <RsvpForm />
+          <RsvpForm
+            maxGuests={invitation.rsvp.maxGuests}
+            invitationId={invitationId}
+          />
         </LaceCard>
       </div>
     </section>

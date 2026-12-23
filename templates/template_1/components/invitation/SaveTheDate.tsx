@@ -1,5 +1,5 @@
 import { copy } from "@/templates/template_1/content/copy";
-import { invitation } from "@/templates/template_1/content/invitation";
+import type { Template1Invitation } from "@/templates/template_1/content/types";
 import { Floret } from "@/templates/template_1/components/ornaments/Floret";
 import { CalendarIcon, ChevronIcon } from "@/templates/template_1/components/ornaments/icons";
 import { daysInMonth, googleCalendarUrl, localDateParts, weekday } from "@/templates/template_1/lib/calendar";
@@ -17,7 +17,7 @@ function monthGrid(year: number, month: number): (number | null)[][] {
   return weeks;
 }
 
-export function SaveTheDate() {
+export function SaveTheDate({ invitation }: { invitation: Template1Invitation }) {
   const { year, month, day } = localDateParts(invitation.event.start);
   const monthName = copy.calendar.months[month - 1];
   const weeks = monthGrid(year, month);
@@ -77,7 +77,7 @@ export function SaveTheDate() {
               <ChevronIcon className="size-4 transition-transform duration-300 group-open:rotate-180" />
             </summary>
             <div className="mx-auto mt-4 grid max-w-[17rem] gap-2.5">
-              <a href={googleCalendarUrl()} target="_blank" rel="noopener noreferrer" className="btn btn-outline px-4 tracking-[0.14em]">
+              <a href={googleCalendarUrl(invitation)} target="_blank" rel="noopener noreferrer" className="btn btn-outline px-4 tracking-[0.14em]">
                 {copy.calendar.google}
               </a>
               <a href="/templates/template_1/wedding.ics" download className="btn btn-outline px-4 tracking-[0.14em]">

@@ -1,12 +1,13 @@
 
 import { copy } from "@/templates/template_1/content/copy";
-import { invitation, mapsEmbedUrl, mapsSearchUrl } from "@/templates/template_1/content/invitation";
+import { mapsEmbedUrl, mapsSearchUrl } from "@/templates/template_1/content/invitation";
+import type { Template1Invitation } from "@/templates/template_1/content/types";
 import { PinIcon } from "@/templates/template_1/components/ornaments/icons";
 import { rv } from "@/templates/template_1/lib/reveal";
 import { SectionHeading } from "./SectionHeading";
 
 /** Ceremony and reception on a dusty-blue band, each map framed by a lace doily. */
-export function Setting() {
+export function Setting({ invitation }: { invitation: Template1Invitation }) {
   return (
     <section
       id="setting"

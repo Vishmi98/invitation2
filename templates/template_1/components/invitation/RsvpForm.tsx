@@ -3,7 +3,6 @@
 import { useActionState, useState } from "react";
 import { submitRsvp } from "@/templates/template_1/actions/rsvp";
 import { copy } from "@/templates/template_1/content/copy";
-import { invitation } from "@/templates/template_1/content/invitation";
 import { Floret } from "@/templates/template_1/components/ornaments/Floret";
 import { cn } from "@/templates/template_1/lib/reveal";
 import { initialRsvpState, type RsvpState } from "@/templates/template_1/lib/rsvp";
@@ -22,13 +21,58 @@ async function saveRsvp(prev: RsvpState, formData: FormData): Promise<RsvpState>
   }
 }
 
-export function RsvpForm() {
-  const [state, formAction, pending] = useActionState(saveRsvp, initialRsvpState);
+async function savePublicRsvp(
+  invitationId: string,
+  formData: FormData
+): Promise<RsvpState> {
+  const name = String(formData.get("name") ?? "").trim();
+  const attending = formData.get("attending");
+  const errors: { name?: boolean; attending?: boolean } = {};
+  const attendingValue =
+    attending === "yes" || attending === "no" ? attending : null;
+
+  if (name.length < 2) errors.name = true;
+  if (attendingValue === null) errors.attending = true;
+  if (errors.name || errors.attending) return { status: "error", errors };
+  if (attendingValue === null) return { status: "error", errors: { attending: true } };
+
+  try {
+    const response = await fetch(`/api/invitations/${invitationId}/rsvp`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name,
+        attending: attendingValue,
+        guestCount: Number(formData.get("guests")),
+        invitedAs: formData.get("invitedAs") ?? "",
+      }),
+    });
+    if (!response.ok) return { status: "error", errors: { form: true } };
+    return { status: "success", attending: attendingValue };
+  } catch {
+    return { status: "error", errors: { form: true } };
+  }
+}
+
+export function RsvpForm({
+  maxGuests,
+  invitationId,
+}: {
+  maxGuests: number;
+  invitationId?: string;
+}) {
+  const [state, formAction, pending] = useActionState(
+    async (prev: RsvpState, formData: FormData) =>
+      invitationId
+        ? savePublicRsvp(invitationId, formData)
+        : saveRsvp(prev, formData),
+    initialRsvpState
+  );
   // Controlled fields keep their values if the server returns a validation error.
   const [name, setName] = useState("");
   const [attending, setAttending] = useState<"" | "yes" | "no">("");
   const [guests, setGuests] = useState(1);
-  const max = invitation.rsvp.maxGuests;
+  const max = maxGuests;
 
   if (state.status === "success") {
     return (

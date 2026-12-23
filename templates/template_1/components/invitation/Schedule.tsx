@@ -1,11 +1,11 @@
 import { copy } from "@/templates/template_1/content/copy";
-import { invitation } from "@/templates/template_1/content/invitation";
+import type { Template1Invitation } from "@/templates/template_1/content/types";
 import { ScheduleIcon } from "@/templates/template_1/components/ornaments/icons";
 import { rv } from "@/templates/template_1/lib/reveal";
 import { SectionHeading } from "./SectionHeading";
 
 /** The day's programme as a vertical timeline joined by dotted stitching. */
-export function Schedule() {
+export function Schedule({ invitation }: { invitation: Template1Invitation }) {
   const items = invitation.schedule;
 
   return (
