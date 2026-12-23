@@ -7,6 +7,8 @@
  * the strings below already include it.
  */
 
+import type { InvitationCore } from "@/templates/types/invitation";
+
 export type L = { si: string; en: string };
 
 export const invitation = {
@@ -96,6 +98,10 @@ export const invitation = {
   },
 
   rsvp: {
+    deadline: {
+      si: "2026 දෙසැම්බර් 15",
+      en: "15 December 2026",
+    },
     deadlineNote: {
       si: "ඔබගේ පැමිණීම 2026 දෙසැම්බර් 15 දිනට පෙර කරුණාකර දන්වන්න",
       en: "Kindly reply by 15 December 2026",
@@ -135,7 +141,7 @@ export const invitation = {
     intro: "/audio/atlasaudio-beautiful-wedding-645075.mp3",
     music: "/audio/atlasaudio-beautiful-wedding-645075.mp3",
   },
-} as const;
+} as const satisfies InvitationCore;
 
 export const mapsSearchUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
   invitation.venue.mapQuery,
@@ -144,3 +150,4 @@ export const mapsSearchUrl = `https://www.google.com/maps/search/?api=1&query=${
 export const mapsEmbedUrl = `https://maps.google.com/maps?q=${encodeURIComponent(
   invitation.venue.mapQuery,
 )}&z=15&hl=en&output=embed`;
+

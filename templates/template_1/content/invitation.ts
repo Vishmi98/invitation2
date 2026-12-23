@@ -4,6 +4,8 @@
  * Headings and button labels that belong to the template itself are in content/copy.ts.
  */
 
+import type { InvitationCore } from "@/templates/types/invitation";
+
 export type ScheduleIcon = "arrival" | "rings" | "glass" | "dinner" | "music" | "moon";
 
 export type Photo = { readonly src: string; readonly alt: string };
@@ -96,7 +98,7 @@ export const invitation = {
     /** e.g. "/audio/music.mp3" (put the file in public/audio). null hides the music button. */
     music: "/audio/atlasaudio-beautiful-wedding-645075.mp3",
   },
-} as const;
+} as const satisfies InvitationCore;
 
 /** Opens the place in Google Maps (app on phones, website elsewhere). */
 export function mapsSearchUrl(query: string): string {
@@ -112,3 +114,4 @@ export function mapsEmbedUrl(query: string): string {
 export function telHref(phone: string): string {
   return `tel:${phone.replace(/[^\d+]/g, "")}`;
 }
+

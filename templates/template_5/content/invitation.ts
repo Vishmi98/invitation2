@@ -1,3 +1,5 @@
+import type { InvitationCore } from "@/templates/types/invitation";
+
 export type Photo = { readonly src: string; readonly alt: string };
 
 export const invitation = {
@@ -74,7 +76,7 @@ export const invitation = {
   audio: {
     music: "/audio/atlasaudio-beautiful-wedding-645075.mp3" as string | null,
   },
-} as const;
+} as const satisfies InvitationCore;
 
 export function mapsSearchUrl(query: string): string {
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
@@ -87,3 +89,4 @@ export function mapsEmbedUrl(query: string): string {
 export function telHref(phone: string): string {
   return `tel:${phone.replace(/[^\d+]/g, "")}`;
 }
+

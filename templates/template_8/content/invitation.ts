@@ -1,3 +1,5 @@
+import type { InvitationCore } from "@/templates/types/invitation";
+
 export const invitation = {
   site: {
     title: "Laura & David · Wedding Invitation",
@@ -57,8 +59,9 @@ export const invitation = {
     deadline: "1 July 2026",
     maxGuests: 4,
   },
-} as const;
+} as const satisfies InvitationCore;
 
 export function mapsUrl(query: string): string {
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 }
+

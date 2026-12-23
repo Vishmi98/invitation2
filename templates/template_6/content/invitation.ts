@@ -1,3 +1,5 @@
+import type { InvitationCore } from "@/templates/types/invitation";
+
 export const invitation = {
   site: {
     title: "Emily & James · Wedding Invitation",
@@ -43,8 +45,9 @@ export const invitation = {
   audio: {
     music: "/audio/atlasaudio-beautiful-wedding-645075.mp3" as string | null,
   },
-} as const;
+} as const satisfies InvitationCore;
 
 export function mapsUrl(query: string): string {
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 }
+
